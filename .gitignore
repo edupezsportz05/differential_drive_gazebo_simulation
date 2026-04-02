@@ -1,0 +1,19 @@
+# ROS2
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# VSCode
+.vscode/
+
+# Large files
+*.db
+*.log
+*.sqlite3
+
+# Optional (ROS bags)
+*.bag

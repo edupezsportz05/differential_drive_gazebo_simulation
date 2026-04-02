@@ -1,0 +1,244 @@
+<?xml version="1.0"?>
+<robot name="my_bot">
+
+  <!-- ================= MATERIALS ================= -->
+  <material name="black"><color rgba="0 0 0 1"/></material>
+  <material name="blue"><color rgba="0.1 0.1 0.8 1"/></material>
+  <material name="gray"><color rgba="0.6 0.6 0.6 1"/></material>
+
+  <!-- ================= BASE ================= -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.30 0.22 0.10"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.30 0.22 0.10"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3.0"/>
+      <inertia
+        ixx="0.02" ixy="0.0" ixz="0.0"
+        iyy="0.02" iyz="0.0"
+        izz="0.02"/>
+    </inertial>
+  </link>
+  
+  <!-- base_footprint is the root of the robot -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>  <!-- REVERSED: base_footprint is parent -->
+    <child link="base_link"/>        <!-- REVERSED: base_link is child -->
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ================= DRIVE WHEELS ================= -->
+  <link name="wheel_left_link">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.033" length="0.02"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.033" length="0.02"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia
+        ixx="1e-4" ixy="0" ixz="0"
+        iyy="1e-4" iyz="0"
+        izz="1e-4"/>
+    </inertial>
+  </link>
+
+  <link name="wheel_right_link">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.033" length="0.02"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.033" length="0.02"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia
+        ixx="1e-4" ixy="0" ixz="0"
+        iyy="1e-4" iyz="0"
+        izz="1e-4"/>
+    </inertial>
+  </link>
+
+  <joint name="wheel_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_left_link"/>
+    <origin xyz="-0.08 0.12 -0.05"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="wheel_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_right_link"/>
+    <origin xyz="-0.08 -0.12 -0.05"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ================= CASTER ================= -->
+  <link name="caster_front_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.02"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.02"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_front_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_front_link"/>
+    <origin xyz="0.12 0 -0.07"/>
+  </joint>
+
+  <!-- ================= IMU ================= -->
+  <link name="imu_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.03 0.01"/>
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia
+        ixx="1e-5" ixy="0" ixz="0"
+        iyy="1e-5" iyz="0"
+        izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.04"/>
+  </joint>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <topic>imu</topic>
+      <frame_id>imu_link</frame_id>
+      <update_rate>100</update_rate>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <!-- ================= LIDAR ================= -->
+  <link name="base_scan">
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.05"/>
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia
+        ixx="1e-4" ixy="0" ixz="0"
+        iyy="1e-4" iyz="0"
+        izz="1e-4"/>
+    </inertial>
+  </link>
+
+  <joint name="scan_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_scan"/>
+    <origin xyz="0.05 0 0.085"/>
+  </joint>
+
+  <gazebo reference="base_scan">
+    <sensor name="rplidar_c1" type="gpu_lidar">
+      <topic>/scan</topic>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <gz_frame_id>base_scan</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>12.0</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <!-- ================= DIFF DRIVE ================= -->
+
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+
+      <left_joint>wheel_left_joint</left_joint>
+      <right_joint>wheel_right_joint</right_joint>
+      <wheel_separation>0.22</wheel_separation>
+      <wheel_radius>0.033</wheel_radius>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      
+      <!-- Topics (model-scoped by default in Gazebo) -->
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      
+      <!-- CRITICAL: These must match your robot's frame structure -->
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      
+      <!-- IMPORTANT: Explicitly enable TF publishing -->
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>false</publish_odom_tf>    <!--Make it true-->
+      <publish_wheel_tf>false</publish_wheel_tf>
+    </plugin>
+  </gazebo>
+
+  <!-- ================= SYSTEM PLUGINS ================= -->
+  <gazebo>
+    <plugin name="gz::sim::systems::Imu"
+            filename="gz-sim-imu-system"/>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gz::sim::systems::Sensors"
+            filename="gz-sim-sensors-system">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>  <!-- Model-scoped: /model/my_bot/joint_states -->
+    </plugin>
+  </gazebo>
+
+</robot>
+

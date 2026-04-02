@@ -1,0 +1,42 @@
+ekf_filter_node:
+  ros__parameters:
+
+    frequency: 50.0
+    sensor_timeout: 0.1
+    two_d_mode: true
+
+    publish_tf: true
+    publish_acceleration: false
+
+    map_frame: map            # unused for now
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # ---------------------------
+    # ODOMETRY (from Gazebo)
+    # ---------------------------
+    odom0: /odom
+    odom0_config: [
+      true,  true,  false,   # x, y, z
+      false, false, true,    # roll, pitch, yaw
+      true,  false, false,   # vx, vy, vz
+      false, false, true,    # vroll, vpitch, vyaw
+      false, false, false    # ax, ay, az
+    ]
+
+    odom0_queue_size: 10
+    odom0_differential: false
+    odom0_relative: false
+
+    # ---------------------------
+    # IMU (OPTIONAL — enable later)
+    # ---------------------------
+    # imu0: /imu
+    # imu0_config: [
+    #   false, false, false,
+    #   false, false, true,
+    #   false, false, false,
+    #   false, false, true,
+    #   false, false, false
+    # ]

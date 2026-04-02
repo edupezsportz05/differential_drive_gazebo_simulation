@@ -1,0 +1,107 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="maze_world">
+
+    <!-- Sun & Ground -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Sun</uri>
+    </include>
+
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Ground Plane</uri>
+    </include>
+
+    <!-- ================= MAZE ================= -->
+    <model name="maze">
+      <static>true</static>
+
+      <!-- ===== OUTER WALLS (OPEN MAZE, NOT A BOX) ===== -->
+
+      <!-- Top -->
+      <link name="wall_top">
+        <pose>0 3 0.25 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>6 0.1 0.5</size></box></geometry>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>6 0.1 0.5</size></box></geometry>
+        </collision>
+      </link>
+
+      <!-- Bottom -->
+      <link name="wall_bottom">
+        <pose>0 -3 0.25 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>6 0.1 0.5</size></box></geometry>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>6 0.1 0.5</size></box></geometry>
+        </collision>
+      </link>
+
+      <!-- Left -->
+      <link name="wall_left">
+        <pose>-3 0 0.25 0 0 1.5708</pose>
+        <visual name="v">
+          <geometry><box><size>6 0.1 0.5</size></box></geometry>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>6 0.1 0.5</size></box></geometry>
+        </collision>
+      </link>
+
+      <!-- Right -->
+      <link name="wall_right">
+        <pose>3 0 0.25 0 0 1.5708</pose>
+        <visual name="v">
+          <geometry><box><size>6 0.1 0.5</size></box></geometry>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>6 0.1 0.5</size></box></geometry>
+        </collision>
+      </link>
+
+      <!-- ===== INNER MAZE WALLS ===== -->
+
+      <!-- Horizontal walls -->
+      <link name="h1">
+        <pose>-1 2 0.25 0 0 0</pose>
+        <visual name="v"><geometry><box><size>2 0.1 0.5</size></box></geometry></visual>
+        <collision name="c"><geometry><box><size>2 0.1 0.5</size></box></geometry></collision>
+      </link>
+
+      <link name="h2">
+        <pose>1 -2 0.25 0 0 0</pose>
+        <visual name="v"><geometry><box><size>2 0.1 0.5</size></box></geometry></visual>
+        <collision name="c"><geometry><box><size>2 0.1 0.5</size></box></geometry></collision>
+      </link>
+
+      <link name="h3">
+        <pose>0 0 0.25 0 0 0</pose>
+        <visual name="v"><geometry><box><size>3 0.1 0.5</size></box></geometry></visual>
+        <collision name="c"><geometry><box><size>3 0.1 0.5</size></box></geometry></collision>
+      </link>
+
+      <!-- Vertical walls -->
+      <link name="v1">
+        <pose>-2 0 0.25 0 0 1.5708</pose>
+        <visual name="v"><geometry><box><size>3 0.1 0.5</size></box></geometry></visual>
+        <collision name="c"><geometry><box><size>3 0.1 0.5</size></box></geometry></collision>
+      </link>
+
+      <link name="v2">
+        <pose>2 1 0.25 0 0 1.5708</pose>
+        <visual name="v"><geometry><box><size>2 0.1 0.5</size></box></geometry></visual>
+        <collision name="c"><geometry><box><size>2 0.1 0.5</size></box></geometry></collision>
+      </link>
+
+      <link name="v3">
+        <pose>0 -1 0.25 0 0 1.5708</pose>
+        <visual name="v"><geometry><box><size>2 0.1 0.5</size></box></geometry></visual>
+        <collision name="c"><geometry><box><size>2 0.1 0.5</size></box></geometry></collision>
+      </link>
+
+    </model>
+
+  </world>
+</sdf>
